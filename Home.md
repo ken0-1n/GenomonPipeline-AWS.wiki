@@ -10,7 +10,7 @@
 $sudo pip install cfncluster
 ```
 
-### configの作成
+### cfncluster configの作成
 ```
 $ cat .cfncluster/config
 [global]
