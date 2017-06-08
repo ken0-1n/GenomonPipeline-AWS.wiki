@@ -1,5 +1,9 @@
 ## GenomonPipeline(DNA解析)をAmazon Web Serviceで動かす．
 
+事前に準備するもの
+EC2インスタンス t2.mediumでいいです。
+
+
 ## CfnClusterによるHPC環境の構築
 ```
 適当なEC2インスタンスにログイン。（インスタンスがなければ作成する）
