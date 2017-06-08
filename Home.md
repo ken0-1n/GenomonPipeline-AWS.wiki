@@ -7,35 +7,35 @@
 $sudo pip install cfncluster
 
 # configの作成
-
-　　　　$ cat .cfncluster/config
-　　　　[global]
-　　　　cluster_template = default
-　　　　update_check = true
-　　　　sanity_check = true
+```
+$ cat .cfncluster/config
+[global]
+cluster_template = default
+update_check = true
+sanity_check = true
 　　　　
-　　　　[aws]
-　　　　aws_access_key_id = XXXXXXXXXXXX
-　　　　aws_secret_access_key = XXXXXXXXXXXX
-　　　　aws_region_name = XXXXXXXXXXXX
+[aws]
+aws_access_key_id = XXXXXXXXXXXX
+aws_secret_access_key = XXXXXXXXXXXX
+aws_region_name = XXXXXXXXXXXX
 　　　　
-　　　　[cluster default]
-　　　　key_name = XXXXXXXXXXXX
-　　　　compute_instance_type = m4.xlarge
-　　　　master_instance_type = m4.xlarge
-　　　　vpc_settings = public
-　　　　initial_queue_size = 2
-　　　　max_queue_size = 2
-　　　　maintain_initial_size = true
-　　　　ebs_settings = custom
+[cluster default]
+key_name = XXXXXXXXXXXX
+compute_instance_type = m4.xlarge
+master_instance_type = m4.xlarge
+vpc_settings = public
+initial_queue_size = 2
+max_queue_size = 2
+maintain_initial_size = true
+ebs_settings = custom
 
-　　　　[vpc public]
-　　　　vpc_id = vpc-3bce6a5c
-　　　　master_subnet_id = subnet-73a86c14
+[vpc public]
+vpc_id = vpc-xxxxxx
+master_subnet_id = subnet-xxxxxx
 
-　　　　[ebs custom]
-　　　　volume_size = 200
-
+[ebs custom]
+volume_size = 200
+```
 # $ mkdir –p .cfncluster/
 $ aws s3 cp s3://cfn-handson-20170306/contents/cfnconfig .cfncluster/config --region $リージョン
 
