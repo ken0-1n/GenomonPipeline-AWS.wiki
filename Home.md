@@ -1,20 +1,16 @@
-## GenomonPipeline(DNA解析)をAmazon Web Serviceで動かす．
+##### GenomonPipeline(DNA解析)をAmazon Web Serviceで動かすための方法を記載
+***
+> > Amazon EC2インスタンスを起動する
+* SSH鍵、ファイヤーウォールの設定をしておく
+* インスタンスタイプ:t2.micro
 
-事前に準備するもの
-EC2インスタンス t2.mediumでいいです。
-
-
-## CfnClusterによるHPC環境の構築
-```
-適当なEC2インスタンスにログイン。（インスタンスがなければ作成する）
-```
-
-### cfncluster インストール
+####  CfnClusterによるHPC環境の構築
+#####  cfncluster インストール
 ```
 $sudo pip install cfncluster
 ```
 
-### cfncluster configの作成
+#####  cfncluster configの作成
 ```
 $ cat .cfncluster/config
 [global]
@@ -272,3 +268,9 @@ $ sudo cpan install JSON
 ```
 $export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3
 ```
+
+***
+
+***
+
+***
