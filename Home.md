@@ -3,10 +3,12 @@
 1. CfnClusterによるHPC環境の構築
 適当なEC2にログイン
 
-# cfncluster インストール
+### cfncluster インストール
+```
 $sudo pip install cfncluster
+```
 
-# configの作成
+### configの作成
 ```
 $ cat .cfncluster/config
 [global]
