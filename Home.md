@@ -96,6 +96,61 @@ wget https://github.com/bunbun/ruffus/archive/v2.6.3.tar.gz
 python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
 
 # drmaaインストール
-scp -i xxxxxxxx -r hgc_user@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/drmaa-0.7.6 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/drmaa-0.7.6 .
 python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+
+# numpy
+wget https://github.com/numpy/numpy/releases/download/v1.12.1/numpy-1.12.1.tar.gz
+tar xzvf numpy-1.12.1.tar.gz
+python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+
+# pysam
+wget https://github.com/scipy/scipy/releases/download/v0.19.0/scipy-0.19.0.tar.gz
+tar xzvf scipy-0.19.0.tar.gz
+python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+```
+
+Genomon設定ファイル
+```
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/genomon_pipeline-2.5.2/genomon_conf .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/genomon_pipeline-2.5.2/genomon_script .
+```
+w3varannからdatabaseディレクトリをコピーする
+とりあえずssh-keygenでペアキーを作成してshirokaneに登録しておく。
+
+```
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/GRCh37 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/tabix .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/hotspot .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/bait .
+```
+ツールもコピーする。makeはし直しましょう。
+```
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/samtools-1.2 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/bwa-0.7.8 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/biobambam-0.0.191 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/blat_x86_64 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/PCAP-core-dev.20150511 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/htslib-1.3 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/genomon_Rscripts-0.1.2 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonSV-0.4.2rc .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/sv_utils-0.4.0beta2 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonMutationFilter-0.2.1 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/EBFilter-0.2.1 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonFisher-0.2.0 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonMutationAnnotator-0.1.0 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonQC-2.0.0 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/paplot-0.5.2 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonPostAnalysis-1.4.0 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/mutation_util-0.5.0 .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonHotspotCall-0.1.0 .
+```
+export
+```
+export DRMAA_LIBRARY_PATH=/opt/sge/lib/lx-amd64/libdrmaa.so.1.0
+export PYTHONPATH=/shared/genomon_pipeline-2.5.2/python2.7-packages/lib/python
+```
+実行
+```
+bash qsub_genomon_pipeline_HGC.sh dna /shared/test5929/5929_sample_alignment.csv /shared/genomon2.5.2_output/5929_sample /shared/genomon_pipeline-2.5.2/genomon_conf/dna_exome_genomon.cfg
 ```
