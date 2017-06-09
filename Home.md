@@ -13,8 +13,6 @@ $sudo pip install cfncluster
 #####  cfncluster configの作成
 ```
 $ mkdir –p .cfncluster/
-$ aws s3 cp s3://cfn-handson-20170306/contents/cfnconfig .cfncluster/config --region $リージョン
-
 $ vi .cfncluster/config
 [global]
 cluster_template = default
