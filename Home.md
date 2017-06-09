@@ -81,3 +81,21 @@ load_scaling          NONE
 complex_values        mem_req=16.000001G 　ノードの所持しているメモリサイズを指定する
 (以下略)
 ```
+
+####  Genomon Pipeline　（DNA解析） のインストール
+
+```
+# GenomonPipelineダウンロード
+wget https://github.com/Genomon-Project/GenomonPipeline/archive/v2.5.0.tar.gz
+# 解凍してインストール(HGCスパコンで稼働している2.5.2のGenomonPipelineのバージョンは2.5.0)
+python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+
+# ruffusダウンロード
+wget https://github.com/bunbun/ruffus/archive/v2.6.3.tar.gz
+# 解凍してインストール
+python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+
+# drmaaインストール
+scp -i xxxxxxxx -r hgc_user@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/drmaa-0.7.6 .
+python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
+```
