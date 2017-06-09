@@ -84,6 +84,12 @@ complex_values        mem_req=16.000001G 　ノードの所持しているメモ
 
 ####  Genomon Pipeline　（DNA解析） のインストール
 
+export
+```
+export DRMAA_LIBRARY_PATH=/opt/sge/lib/lx-amd64/libdrmaa.so.1.0
+export PYTHONPATH=/shared/genomon_pipeline-2.5.2/python2.7-packages/lib/python
+```
+
 ```
 # GenomonPipelineダウンロード
 wget https://github.com/Genomon-Project/GenomonPipeline/archive/v2.5.0.tar.gz
@@ -144,11 +150,6 @@ scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_p
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonPostAnalysis-1.4.0 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/mutation_util-0.5.0 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonHotspotCall-0.1.0 .
-```
-export
-```
-export DRMAA_LIBRARY_PATH=/opt/sge/lib/lx-amd64/libdrmaa.so.1.0
-export PYTHONPATH=/shared/genomon_pipeline-2.5.2/python2.7-packages/lib/python
 ```
 実行
 ```
