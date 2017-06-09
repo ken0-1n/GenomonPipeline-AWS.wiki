@@ -157,7 +157,7 @@ scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_p
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonHotspotCall-0.1.0 .
 scp -i xxxxxxxx -r kchiba@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/bedtools-2.24.0 .
 ```
-実行
+####  Genomonの実行
 ```
-bash qsub_genomon_pipeline_HGC.sh dna /shared/test5929/5929_sample_alignment.csv /shared/genomon2.5.2_output/5929_sample /shared/genomon_pipeline-2.5.2/genomon_conf/dna_exome_genomon.cfg
+bash qsub_genomon_pipeline_HGC.sh dna sample.csv output.dir genomon.conf
 ```
