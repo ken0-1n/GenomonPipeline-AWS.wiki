@@ -53,3 +53,32 @@ cfncluster create $cluster_name（適当な名前) --tags '{"User":"$ユーザ�
 ssh –i key ec2-user@MasterPublicIP
 ```
 
+####  SGEの設定
+##### 作業するときはrootユーザになる
+
+```
+$sudo su -
+```
+
+##### mem_reqを追加する
+計算ノードの所持している以上のメモリを要求できないように制限する。
+
+```
+# 
+$ qconf -mc
+
+mem_free    mf        MEMORY    <=    YES    NO     0     0
+mem_req     mem_req   MEMORY    <=    YES    YES    8     0　← mem_reqを追加する
+mem_total   mt        MEMORY    <=    YES    NO     0     0
+(以下略)
+```
+
+```
+# 計算ノードに設定を追加する
+$ qconf -me $計算ノード
+
+hostname              ip-xxx-xx-xx-xxx.compute.internal
+load_scaling          NONE
+complex_values        mem_req=16.000001G 　ノードの所持しているメモリサイズを指定する。
+(以下略)
+```
