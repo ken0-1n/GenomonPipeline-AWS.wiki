@@ -60,11 +60,10 @@ ssh –i key ec2-user@MasterPublicIP
 $sudo su -
 ```
 
-##### mem_reqを追加する
-計算ノードの所持している以上のメモリを要求できないように制限する。
+##### 計算ノードの所持している以上のメモリを要求できないように制限する。
 
 ```
-# 
+# mem_reqを定義に追加する
 $ qconf -mc
 
 mem_free    mf        MEMORY    <=    YES    NO     0     0
