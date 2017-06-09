@@ -155,6 +155,7 @@ scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_p
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonPostAnalysis-1.4.0 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/mutation_util-0.5.0 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/GenomonHotspotCall-0.1.0 .
+scp -i xxxxxxxx -r kchiba@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/bedtools-2.24.0 .
 ```
 実行
 ```
