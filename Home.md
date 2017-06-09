@@ -90,6 +90,7 @@ export DRMAA_LIBRARY_PATH=/opt/sge/lib/lx-amd64/libdrmaa.so.1.0
 export PYTHONPATH=/shared/genomon_pipeline-2.5.2/python2.7-packages/lib/python
 ```
 
+ベースとなるツールのダウンロード
 ```
 # GenomonPipelineダウンロード
 wget https://github.com/Genomon-Project/GenomonPipeline/archive/v2.5.0.tar.gz
@@ -116,21 +117,25 @@ tar xzvf scipy-0.19.0.tar.gz
 python setup.py build install --home=/shared/genomon_pipeline-2.5.2/python2.7-packages
 ```
 
-Genomon設定ファイル
+shirokaneからGenomon設定ファイルのダウンロードする
 ```
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/genomon_pipeline-2.5.2/genomon_conf .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/genomon_pipeline-2.5.2/genomon_script .
 ```
-w3varannからdatabaseディレクトリをコピーする
-とりあえずssh-keygenでペアキーを作成してshirokaneに登録しておく。
 
+shirokaneからdatabaseディレクトリをコピーする
+とりあえずssh-keygenでペアキーを作成してshirokaneに登録しておく。
 ```
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/GRCh37 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/tabix .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/hotspot .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/bait .
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/GenomonSV-0.4.0beta . 
+scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/database/sv_utils-0.4.0beta .
 ```
-ツールもコピーする。makeはし直しましょう。
+
+shirokaneからtoolをコピーする
+buildディレクトリは削除してmakeし直しましょう。
 ```
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/samtools-1.2 .
 scp -i xxxxxxxx -r hgcuser@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipeline-2.5.2/tools/bwa-0.7.8 .
