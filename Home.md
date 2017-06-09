@@ -60,7 +60,7 @@ ssh –i key ec2-user@MasterPublicIP
 $sudo su -
 ```
 
-##### 計算ノードの所持している以上のメモリを要求できないように制限する。
+##### 計算ノードの所持している以上のメモリを要求できないように制限する
 
 ```
 # mem_reqを定義に追加する
@@ -78,6 +78,6 @@ $ qconf -me $計算ノード
 
 hostname              ip-xxx-xx-xx-xxx.compute.internal
 load_scaling          NONE
-complex_values        mem_req=16.000001G 　ノードの所持しているメモリサイズを指定する。
+complex_values        mem_req=16.000001G 　ノードの所持しているメモリサイズを指定する
 (以下略)
 ```
