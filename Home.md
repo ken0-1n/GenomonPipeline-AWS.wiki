@@ -12,7 +12,10 @@ $sudo pip install cfncluster
 
 #####  cfncluster configの作成
 ```
-$ cat .cfncluster/config
+$ mkdir –p .cfncluster/
+$ aws s3 cp s3://cfn-handson-20170306/contents/cfnconfig .cfncluster/config --region $リージョン
+
+$ vi .cfncluster/config
 [global]
 cluster_template = default
 update_check = true
@@ -40,12 +43,11 @@ master_subnet_id = subnet-xxxxxx
 [ebs custom]
 volume_size = 200
 ```
-# $ mkdir –p .cfncluster/
-$ aws s3 cp s3://cfn-handson-20170306/contents/cfnconfig .cfncluster/config --region $リージョン
 
 
 
-2. テンプレートを使用して、luster clientを作成します  
+
+#####  テンプレートを使用して、luster clientを作成します  
 https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-clients-on-centos  
 ※注意点：deploy時にluster MSGのアドレスを間違えないように入力すること！プライベートネットワークのアドレスになります。
 
