@@ -20,7 +20,7 @@ sanity_check = true
 　　　　
 [aws]
 aws_access_key_id = xxxxx # IAM>ユーザ>認証情報にあるアクセスキー
-aws_secret_access_key = xxxxx # アクセスキー作成時にのみアクセスできる
+aws_secret_access_key = xxxxx # アクセスキー作成時にのみ知ることができる
 aws_region_name = us-west-2
 　　　　
 [cluster default]
