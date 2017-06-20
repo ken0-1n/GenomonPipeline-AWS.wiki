@@ -2,7 +2,6 @@
 ***
 > > Amazon EC2インスタンスを起動する
 * SSH鍵、ファイヤーウォールの設定をしておく
-* インスタンスタイプ:t2.micro
 
 ####  CfnClusterによるHPC環境の構築
 #####  cfncluster インストール
@@ -15,24 +14,24 @@ $sudo pip install cfncluster
 $ mkdir –p .cfncluster/
 $ vi .cfncluster/config
 [global]
-cluster_template = default
-update_check = true
+cluster_template = default　　# ここでの定義と[cluster xxxxx]のxxxxxとを一致させる
+update_check = true 
 sanity_check = true
 　　　　
 [aws]
-aws_access_key_id = xxxxxXXXX
-aws_secret_access_key = xxxxxXXXX
-aws_region_name = xxxxxXXXX
+aws_access_key_id = xxxxx # IAM>ユーザ>認証情報にあるアクセスキー
+aws_secret_access_key = xxxxx # アクセスキー作成時にのみアクセスできる
+aws_region_name = us-west-2
 　　　　
 [cluster default]
-key_name = xxxxxXXXX
+key_name = xxxxx # キーペア名を入力する
 compute_instance_type = m4.xlarge
 master_instance_type = m4.xlarge
-vpc_settings = public
+vpc_settings = public　# ここでの定義と[vpc xxxxx]のxxxxxとを一致させる
 initial_queue_size = 2
 max_queue_size = 2
 maintain_initial_size = true
-ebs_settings = custom
+ebs_settings = custom # ここでの定義と[ebs xxxxx]のxxxxxとを一致させる
 
 [vpc public]
 vpc_id = vpc-xxxxxx
