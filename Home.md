@@ -158,3 +158,36 @@ scp -i xxxxx -r user@slogin.hgc.jp:/home/w3varann/.genomon_local/genomon_pipelin
 ```
 bash qsub_genomon_pipeline_HGC.sh dna sample.csv output.dir genomon.conf
 ```
+
+
+***
+#### AWSのEBSボリュームをマウントする
+```
+# device nameを確認
+lsblk
+# マウント
+sudo mount /dev/xvdf /shome
+
+```
+***
+#### AWSのEBSボリュームをNFSで共有する
+
+```
+サーバ側
+sudo mkdir /shome
+sudo chmod 777 /shome
+sudo vim /shome
+追記 
+/shome 172.31.0.0/16(rw,sync,no_root_squash)
+
+クライアント側
+sudo mkdir /shome
+sudo chmod 777 /shome
+vim /etc/fstab
+追記 
+${server-private-DNS}:/shome /shome nfs hard,intr,noatime,vers=3,_netdev 0 2
+```
+
+
+
+
