@@ -191,6 +191,9 @@ vim /etc/fstab
 ${server-private-DNS}:/shome /shome nfs hard,intr,noatime,vers=3,_netdev 0 2
 ```
 
+#### Amazon EFS をマウントする
 
-
+```
+$ sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 file-system-DNS-name:/ ~/efs-mount-point 
+```
 
