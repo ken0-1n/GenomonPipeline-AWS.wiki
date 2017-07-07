@@ -50,6 +50,7 @@ cfncluster create $cluster_name（適当な名前) --tags '{"User":"$ユーザ�
 ssh –i key ec2-user@MasterPublicIP
 ```
 
+***
 ####  SGEの設定
 ##### 作業するときはrootユーザになる
 
@@ -79,6 +80,7 @@ complex_values        mem_req=16.000001G 　ノードの所持しているメモ
 (以下略)
 ```
 
+***
 ####  Genomon Pipeline　（DNA解析） のインストール
 
 export
@@ -169,7 +171,7 @@ lsblk
 sudo mount /dev/xvdf /shome
 
 ```
-***
+
 #### AWSのEBSボリュームをNFSで共有する
 
 ```
