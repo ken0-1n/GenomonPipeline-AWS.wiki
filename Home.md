@@ -1,7 +1,7 @@
 ##### GenomonPipeline(DNA解析)をAmazon Web Serviceで動かすための方法を記載
 ***
 > > Amazon EC2インスタンスを起動する
-* SSH鍵、ファイヤーウォールの設定をしておく
+* SSH鍵の作成をしておくこと
 
 ***
 ####  CfnClusterによるHPC環境の構築
