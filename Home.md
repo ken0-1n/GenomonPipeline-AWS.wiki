@@ -164,7 +164,7 @@ bash qsub_genomon_pipeline_HGC.sh dna sample.csv output.dir genomon.conf
 
 
 ***
-#### AWSのEBSボリュームをマウントする
+#### AWSのEBSボリューム（アタッチ済み）をマウントする
 ```
 # device nameを確認
 lsblk
