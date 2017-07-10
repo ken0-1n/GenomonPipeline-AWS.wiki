@@ -179,7 +179,7 @@ sudo mount /dev/xvdf /shome
 サーバ側
 sudo mkdir /shome
 sudo chmod 777 /shome
-sudo vim /shome
+sudo vim /etc/exports
 追記 
 /shome 172.31.0.0/16(rw,sync,no_root_squash)
 
