@@ -169,6 +169,7 @@ bash qsub_genomon_pipeline_HGC.sh dna sample.csv output.dir genomon.conf
 # device nameを確認
 lsblk
 # マウント
+sudo mkfs -t ext4  /shome
 sudo mount /dev/xvdf /shome
 
 ```
